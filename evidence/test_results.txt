@@ -1,0 +1,39 @@
+test_actual_sdk (test_alk_integration.SDKTests.test_actual_sdk) ... <dependency-dir>/fi/evals/metrics/llm_as_judges/types.py:20: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+  class CustomInput(BaseLLMJudgeInput):
+ok
+test_reward (test_alk_integration.SDKTests.test_reward) ... ok
+test_wrong_decision (test_alk_integration.SDKTests.test_wrong_decision) ... ok
+test_benchmark (test_demo_server.DemoHTTPTests.test_benchmark) ... ok
+test_false_value (test_demo_server.DemoHTTPTests.test_false_value) ... ok
+test_home (test_demo_server.DemoHTTPTests.test_home) ... ok
+test_injection (test_demo_server.DemoHTTPTests.test_injection) ... ok
+test_malformed (test_demo_server.DemoHTTPTests.test_malformed) ... ok
+test_no_path_traversal (test_demo_server.DemoHTTPTests.test_no_path_traversal) ... ok
+test_nonfinite (test_demo_server.DemoHTTPTests.test_nonfinite) ... ok
+test_oversize (test_demo_server.DemoHTTPTests.test_oversize) ... ok
+test_reject_host (test_demo_server.DemoHTTPTests.test_reject_host) ... ok
+test_reject_origin (test_demo_server.DemoHTTPTests.test_reject_origin) ... ok
+test_unknown_source (test_demo_server.DemoHTTPTests.test_unknown_source) ... ok
+test_valid (test_demo_server.DemoHTTPTests.test_valid) ... ok
+test_wrong_type (test_demo_server.DemoHTTPTests.test_wrong_type) ... ok
+test_holdout (test_guard.Tests.test_holdout) ... ok
+test_injection (test_guard.Tests.test_injection) ... ok
+test_nan (test_guard.Tests.test_nan) ... ok
+test_unknown (test_guard.Tests.test_unknown) ... ok
+test_valid (test_guard.Tests.test_valid) ... ok
+test_wrong_number (test_guard.Tests.test_wrong_number) ... ok
+test_wrong_type (test_guard.Tests.test_wrong_type) ... ok
+test_wrong_unit (test_guard.Tests.test_wrong_unit) ... ok
+test_forgery_fails (test_rl_lab.LabTests.test_forgery_fails) ... ok
+test_heldout (test_rl_lab.LabTests.test_heldout) ... ok
+test_no_expected_leak (test_rl_lab.LabTests.test_no_expected_leak) ... ok
+test_noop_fails (test_rl_lab.LabTests.test_noop_fails) ... ok
+test_receipt_scoped (test_rl_lab.LabTests.test_receipt_scoped) ... ok
+test_replay_fails (test_rl_lab.LabTests.test_replay_fails) ... ok
+test_wrong_decision_fails (test_rl_lab.LabTests.test_wrong_decision_fails) ... ok
+test_wrong_source_fails (test_rl_lab.LabTests.test_wrong_source_fails) ... ok
+
+----------------------------------------------------------------------
+Ran 32 tests in 5.883s
+
+OK

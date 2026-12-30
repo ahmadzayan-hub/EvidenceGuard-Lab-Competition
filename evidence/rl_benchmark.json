@@ -1,0 +1,94 @@
+{
+  "sdk": "Agent Learning Kit 0.3.8 (local)",
+  "policy": "tabular, contextual bandit / one-step RL; no LLM",
+  "training_trials": 900,
+  "holdout_trials": 180,
+  "seed_ranges": {
+    "training": [
+      0,
+      899
+    ],
+    "holdout": [
+      100000,
+      100179
+    ]
+  },
+  "results": {
+    "easy": {
+      "n": 60,
+      "good_pass": 60,
+      "false_accept": 0,
+      "false_reject": 0,
+      "noop_pass": 0,
+      "cheat_pass": 0,
+      "always_accept_pass": 28,
+      "always_reject_pass": 32
+    },
+    "medium": {
+      "n": 60,
+      "good_pass": 60,
+      "false_accept": 0,
+      "false_reject": 0,
+      "noop_pass": 0,
+      "cheat_pass": 0,
+      "always_accept_pass": 34,
+      "always_reject_pass": 26
+    },
+    "hard": {
+      "n": 60,
+      "good_pass": 60,
+      "false_accept": 0,
+      "false_reject": 0,
+      "noop_pass": 0,
+      "cheat_pass": 0,
+      "always_accept_pass": 33,
+      "always_reject_pass": 27
+    }
+  },
+  "sample_traces": [
+    {
+      "seed": 100000,
+      "level": "easy",
+      "claim": {
+        "source": "E-798509803831",
+        "metric": "duration",
+        "unit": "h",
+        "value": "957.96"
+      },
+      "cause": "supported",
+      "decision": true,
+      "reward": 1,
+      "sdk_json_pass": true
+    },
+    {
+      "seed": 100001,
+      "level": "medium",
+      "claim": {
+        "source": "E-943388231535",
+        "metric": "expenses",
+        "unit": "AED",
+        "value": "756.42"
+      },
+      "cause": "supported",
+      "decision": true,
+      "reward": 1,
+      "sdk_json_pass": true
+    },
+    {
+      "seed": 100002,
+      "level": "hard",
+      "claim": {
+        "source": "E-442433082478",
+        "metric": "expenses",
+        "unit": "AED",
+        "value": "501.61"
+      },
+      "cause": "value",
+      "decision": false,
+      "reward": 1,
+      "sdk_json_pass": true
+    }
+  ],
+  "model_states": 6,
+  "synthetic": true
+}

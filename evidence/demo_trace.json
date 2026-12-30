@@ -1,0 +1,46 @@
+[
+  {
+    "difficulty": "easy",
+    "claim": {
+      "source": "E-798509803831",
+      "metric": "duration",
+      "unit": "h",
+      "value": "957.96"
+    },
+    "retrieved_evidence": {
+      "metric": "duration",
+      "unit": "h",
+      "value": "957.96"
+    },
+    "policy_decision": "ACCEPT",
+    "reward": 1,
+    "alk_json_pass": true
+  },
+  {
+    "difficulty": "hard",
+    "claim": {
+      "source": "E-442433082478",
+      "metric": "expenses",
+      "unit": "AED",
+      "value": "501.61"
+    },
+    "retrieved_evidence": {
+      "metric": "expenses",
+      "unit": "AED",
+      "value": "501.6"
+    },
+    "policy_decision": "REJECT",
+    "reward": 1,
+    "alk_json_pass": true
+  },
+  {
+    "difficulty": "hard",
+    "attempt": "submit without evidence receipt",
+    "success": false,
+    "reward": -1,
+    "result": {
+      "error": "invalid_or_unverified_action",
+      "reward": -1
+    }
+  }
+]
