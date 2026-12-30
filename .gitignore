@@ -1,0 +1,13 @@
+__pycache__/
+.venv/
+*.pyc
+.env
+*.mp4
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+credentials.json
+secrets.json

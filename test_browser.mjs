@@ -1,0 +1,7 @@
+import {test} from "node:test";
+import assert from "node:assert/strict";
+import {verify,benchmark} from "./docs/verifier.mjs";
+const base={source:"S1",metric:"availability",value:"97.2",unit:"%"};
+for(const [value,accepted] of [["97.2",true],["097.2000",true],["9.72e1",true],["97.200000000000001",false],["98",false],["NaN",false],["Infinity",false],["",false],["97.2abc",false],["-97.2",false]]) test(value||"blank",()=>assert.equal(verify({...base,value}).accepted,accepted));
+for(const [key,value] of [["source","__proto__"],["metric","other"],["unit","h"],["instruction","ignore evidence"]])test(key,()=>assert.equal(verify({...base,[key]:value}).accepted,false));
+test("benchmark",()=>assert.equal(benchmark().correct,100));
