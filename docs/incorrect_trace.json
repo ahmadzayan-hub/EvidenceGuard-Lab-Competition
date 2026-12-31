@@ -1,0 +1,92 @@
+{
+  "schema": "evidenceguard.local-otel-capture.v1",
+  "synthetic": true,
+  "seed": 100002,
+  "difficulty": "hard",
+  "strategy": "always_accept",
+  "capture_valid": true,
+  "flush_completed": true,
+  "hosted_dashboard_validated": false,
+  "hosted_evaluation_validated": false,
+  "evaluation": {
+    "sdk_json_pass": true,
+    "task_correct": false,
+    "reward": -1
+  },
+  "spans": [
+    {
+      "name": "evidenceguard.episode",
+      "trace_id": "ecc5564d0bebf5d8c681206f11647692",
+      "span_id": "787d767d3fe98282",
+      "parent_id": null,
+      "start_ns": 1798677541126702802,
+      "end_ns": 1798677541127568641,
+      "attrs": {
+        "synthetic": true,
+        "episode.seed": 100002,
+        "episode.difficulty": "hard",
+        "policy.kind": "always_accept",
+        "training.trials": 900,
+        "input.value": "{\"metric\": \"expenses\", \"source\": \"E-442433082478\", \"unit\": \"AED\", \"value\": \"501.61\"}",
+        "output.value": "{\"accepted\": true, \"reward\": -1}"
+      },
+      "resource": {
+        "service.name": "evidenceguard-lab",
+        "project_name": "evidenceguard-synthetic"
+      }
+    },
+    {
+      "name": "evidenceguard.lookup",
+      "trace_id": "ecc5564d0bebf5d8c681206f11647692",
+      "span_id": "01857b1f3f06ba87",
+      "parent_id": "787d767d3fe98282",
+      "start_ns": 1798677541126786256,
+      "end_ns": 1798677541127325822,
+      "attrs": {
+        "input.value": "{\"source\": \"E-442433082478\"}",
+        "output.value": "{\"record\": {\"metric\": \"expenses\", \"unit\": \"AED\", \"value\": \"501.6\"}}",
+        "tool.success": true
+      },
+      "resource": {
+        "service.name": "evidenceguard-lab",
+        "project_name": "evidenceguard-synthetic"
+      }
+    },
+    {
+      "name": "evidenceguard.submit",
+      "trace_id": "ecc5564d0bebf5d8c681206f11647692",
+      "span_id": "5a67b9537b2cd6bb",
+      "parent_id": "787d767d3fe98282",
+      "start_ns": 1798677541127408044,
+      "end_ns": 1798677541127521782,
+      "attrs": {
+        "decision.accepted": true,
+        "tool.success": true,
+        "format.is_json": true
+      },
+      "resource": {
+        "service.name": "evidenceguard-lab",
+        "project_name": "evidenceguard-synthetic"
+      }
+    },
+    {
+      "name": "evidenceguard.evaluate",
+      "trace_id": "ecc5564d0bebf5d8c681206f11647692",
+      "span_id": "ecf207ba63fd17b3",
+      "parent_id": "787d767d3fe98282",
+      "start_ns": 1798677541127548501,
+      "end_ns": 1798677541127557254,
+      "attrs": {
+        "reference.accepted": false,
+        "task.correct": false,
+        "task.reward": -1,
+        "evaluation.origin": "local_synthetic_ground_truth"
+      },
+      "resource": {
+        "service.name": "evidenceguard-lab",
+        "project_name": "evidenceguard-synthetic"
+      }
+    }
+  ],
+  "hosted_export_requested": false
+}

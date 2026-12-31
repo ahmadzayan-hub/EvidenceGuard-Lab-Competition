@@ -1,4 +1,4 @@
-# EvidenceGuard Lab v2.2
+# EvidenceGuard Lab v2.3
 A standalone, synthetic evidence-verification environment for the Future AGI Hacks **Best RL environment** track (research & knowledge work). 
 
 ## Problem and approach
@@ -18,11 +18,11 @@ No platform keys, paid services or network calls are required once dependencies 
 - 900 training trials; 180 disjoint seeded holdout trials (60 each difficulty).
 - Good policy 180/180; no-op 0/180; forged receipt 0/180.
 - Always accept 95/180; always reject 85/180.
-- 51 unittest cases passed including SDK integration, sequential environment and HTTP boundary tests; 23 browser logic tests passed (31 Dec 2026, Dubai).
+- 59 unittest cases passed including sequential environment, HTTP boundaries and local tracing; 23 browser logic tests passed (31 Dec 2026, Dubai).
 - 28 hand-labelled challenge cases outside the training generator: 28/28 reference policy and deterministic guard; TP=8, TN=20, FP=0, FN=0. See evidence/challenge_results.json. This is a small synthetic challenge matrix authored for this release, not a blind external evaluation.
 - Strict decimal grammar: ASCII digits, optional sign/decimal/exponent, max 80 characters and absolute exponent <= 1000; ordinary ASCII whitespace allowed. Duplicate JSON keys are rejected by the local HTTP endpoint.
 - See evidence/rl_benchmark.json and evidence/test_results.txt.
-- Hosted Future AGI account access requested; hosted dashboard/tracing not validated. No claim of cloud integration.
+- Account availability and hosted integration are separate milestones. Hosted trace ingestion, dashboard visibility and hosted evaluation are not validated. No claim of working cloud integration.
 
 ## New in v2.2: sequential evidence reconciliation
 The second ALK EnvironmentAdapter implements a multi-step evidence task: inspect primary and independent sources, then inspect an audit source when their votes conflict or either is unavailable. Votes are supports, contradicts, unavailable. Consensus does not require an audit. A missing definitive audit means reject in this synthetic policy. The label is provided by the scenario template, never the policy. A successful correct submission earns +10 less one point per lookup; incorrect or invalid submissions cost 10 points plus lookup costs. Receipts are role- and episode-bound. No-op, repeated, forged, or incomplete evidence submissions fail closed.
@@ -47,4 +47,23 @@ The browser demo exercises the deterministic verifier and a separate 100-case sy
 
 ## Public browser preview
 Serve the `docs/` directory with `python -m http.server 8000 --directory docs`.
-This is a standalone client-side verifier using the same three synthetic records. It does not run the ALK SDK or make network/API calls; the full Python experiment is the reproducible competition entry. Run the browser logic tests with `node --test test_browser.mjs`.
+This is a standalone client-side verifier using the same three synthetic records. It does not run the ALK SDK or call external APIs (recorded trace files are loaded from the same site); the full Python experiment is the reproducible competition entry. Run the browser logic tests with `node --test test_browser.mjs`.
+
+## Auditable episode traces
+`python trace_episode.py` runs the real trained policy and ALK environment locally and emits one OpenTelemetry trace containing an episode root, lookup, submit and evaluation spans. The capture checks parent IDs, ordering and scoring consistency. It records synthetic data only and excludes the ephemeral lookup token. All spans are sampled for this small reproducibility exercise, regardless of ambient sampling settings.
+
+`python trace_episode.py --strategy always_accept` demonstrates an incorrect decision with valid JSON: the JSON format check passes while task correctness fails and reward is -1. The public preview includes both recorded examples in `docs/episode_trace.json` and `docs/incorrect_trace.json`. These are fixed local captures, not live Python execution in the browser, OTLP payloads or proof of hosted ingestion.
+
+Optional hosted trace export: supply `FI_API_KEY` and `FI_SECRET_KEY` securely in your local environment, then explicitly run `python trace_episode.py --hosted`. This uses the documented Future AGI `register()` API with `ProjectType.OBSERVE`, no model calls and no hosted evaluator calls. Missing credentials fail before registration. Collector flush completion is not dashboard confirmation. Both hosted validation fields stay false until a separate dashboard/readback check and hosted evaluation are performed. This release does not implement that confirmation.
+
+The tested runtime uses Python 3.12, Agent Learning Kit 0.3.8, fi-instrumentation-otel 1.5.2 and OpenTelemetry SDK 1.42.1. `requirements-lock.txt` records the complete resolved environment; install it with `pip install -r requirements-lock.txt` for an exact reproduction. `python -m pip check` validates dependency compatibility.
+
+For end-to-end UI verification, install Playwright and Chromium in your test environment and run `python browser_smoke.py http://127.0.0.1:8000` while serving `docs/`. The deployment root is `docs/`, with no Python server or dependencies exposed. `http.server` remains a localhost development tool.
+
+Official implementation references:
+- https://opentelemetry.io/docs/languages/python/instrumentation/#creating-spans
+- https://docs.futureagi.com/reference/python/fi-instrumentation-otel/otel/register
+- https://docs.futureagi.com/docs/cookbook/quickstart/instrument-and-verify
+- https://docs.python.org/3.12/library/http.server.html
+- https://vercel.com/docs/project-configuration/vercel-json#headers
+
