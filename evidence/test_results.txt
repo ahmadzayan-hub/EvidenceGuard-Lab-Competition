@@ -1,9 +1,15 @@
-test_actual_sdk (test_alk_integration.SDKTests.test_actual_sdk) ... <dependency-dir>/fi/evals/metrics/llm_as_judges/types.py:20: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+test_actual_sdk (test_alk_integration.SDKTests.test_actual_sdk) ... /tmp/evidenceguard-deps/fi/evals/metrics/llm_as_judges/types.py:20: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
   class CustomInput(BaseLLMJudgeInput):
 ok
 test_reward (test_alk_integration.SDKTests.test_reward) ... ok
 test_wrong_decision (test_alk_integration.SDKTests.test_wrong_decision) ... ok
+test_boolean_only (test_challenge_suite.ChallengeTests.test_boolean_only) ... ok
+test_hand_labelled (test_challenge_suite.ChallengeTests.test_hand_labelled) ... ok
+test_receipt_attacks (test_challenge_suite.ChallengeTests.test_receipt_attacks) ... ok
+test_repeat_lookup (test_challenge_suite.ChallengeTests.test_repeat_lookup) ... ok
+test_stale_after_fresh_lookup (test_challenge_suite.ChallengeTests.test_stale_after_fresh_lookup) ... ok
 test_benchmark (test_demo_server.DemoHTTPTests.test_benchmark) ... ok
+test_duplicate_json_key (test_demo_server.DemoHTTPTests.test_duplicate_json_key) ... ok
 test_false_value (test_demo_server.DemoHTTPTests.test_false_value) ... ok
 test_home (test_demo_server.DemoHTTPTests.test_home) ... ok
 test_injection (test_demo_server.DemoHTTPTests.test_injection) ... ok
@@ -34,6 +40,6 @@ test_wrong_decision_fails (test_rl_lab.LabTests.test_wrong_decision_fails) ... o
 test_wrong_source_fails (test_rl_lab.LabTests.test_wrong_source_fails) ... ok
 
 ----------------------------------------------------------------------
-Ran 32 tests in 5.883s
+Ran 38 tests in 6.749s
 
 OK

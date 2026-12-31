@@ -1,23 +1,31 @@
-✔ 97.2 (1.192881ms)
-✔ 097.2000 (0.111755ms)
-✔ 9.72e1 (0.146476ms)
-✔ 97.200000000000001 (0.094309ms)
-✔ 98 (0.240345ms)
-✔ NaN (0.070545ms)
-✔ Infinity (0.059568ms)
-✔ blank (0.141458ms)
-✔ 97.2abc (0.152265ms)
-✔ -97.2 (0.131024ms)
-✔ source (0.089862ms)
-✔ metric (0.046228ms)
-✔ unit (0.031005ms)
-✔ instruction (0.028752ms)
-✔ benchmark (0.349336ms)
-ℹ tests 15
+✔ 97.2 (1.919013ms)
+✔ 097.2000 (0.135019ms)
+✔ 9.72e1 (0.068591ms)
+✔ 97.200000000000001 (0.10869ms)
+✔ 98 (0.181508ms)
+✔ NaN (0.072717ms)
+✔ Infinity (0.050695ms)
+✔ blank (0.10834ms)
+✔ 97.2abc (0.106277ms)
+✔ -97.2 (0.136722ms)
+✔ source (0.094219ms)
+✔ metric (0.062493ms)
+✔ unit (0.032678ms)
+✔ instruction (0.029674ms)
+✔ benchmark (0.384999ms)
+✔ boundary "9_7.2" (0.100228ms)
+✔ boundary "٩٧.٢" (0.107319ms)
+✔ boundary " 97.2" (0.034221ms)
+✔ boundary " 97.2\t" (0.02693ms)
+✔ boundary "+97.2" (0.025107ms)
+✔ boundary "97.2e1001" (0.025377ms)
+✔ boundary "00000000000000000000000000000000000000000000000000000000000000000000000000000000097.2" (0.805209ms)
+✔ boundary 97.2 (0.056223ms)
+ℹ tests 23
 ℹ suites 0
-ℹ pass 15
+ℹ pass 23
 ℹ fail 0
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 95.405528
+ℹ duration_ms 116.68391

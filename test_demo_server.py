@@ -54,3 +54,7 @@ class DemoHTTPTests(unittest.TestCase):
         self.assertEqual(self.request("POST","/api/verify","{",{"Content-Type":"application/json"})[0],400)
     def test_wrong_type(self):
         self.assertEqual(self.request("POST","/api/verify","{}",{"Content-Type":"text/plain"})[0],415)
+
+    def test_duplicate_json_key(self):
+        raw = '{"source":"S1","metric":"availability","value":"98","value":"97.2","unit":"%"}'
+        self.assertEqual(self.request("POST","/api/verify",raw,{"Content-Type":"application/json"})[0],400)

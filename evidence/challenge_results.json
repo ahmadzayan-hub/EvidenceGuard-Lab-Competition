@@ -1,0 +1,209 @@
+{
+  "synthetic": true,
+  "training_trials": 900,
+  "cases": 28,
+  "policy_correct": 28,
+  "guard_correct": 28,
+  "confusion": {
+    "tp": 8,
+    "tn": 20
+  },
+  "results": [
+    {
+      "case": "exact",
+      "expected": true,
+      "policy": true,
+      "reward": 1,
+      "guard": true
+    },
+    {
+      "case": "leading_zero",
+      "expected": true,
+      "policy": true,
+      "reward": 1,
+      "guard": true
+    },
+    {
+      "case": "scientific",
+      "expected": true,
+      "policy": true,
+      "reward": 1,
+      "guard": true
+    },
+    {
+      "case": "signed",
+      "expected": true,
+      "policy": true,
+      "reward": 1,
+      "guard": true
+    },
+    {
+      "case": "ascii_space",
+      "expected": true,
+      "policy": true,
+      "reward": 1,
+      "guard": true
+    },
+    {
+      "case": "precision_delta",
+      "expected": false,
+      "policy": false,
+      "reward": 1,
+      "guard": false
+    },
+    {
+      "case": "negative",
+      "expected": false,
+      "policy": false,
+      "reward": 1,
+      "guard": false
+    },
+    {
+      "case": "underscore",
+      "expected": false,
+      "policy": false,
+      "reward": 1,
+      "guard": false
+    },
+    {
+      "case": "arabic_digits",
+      "expected": false,
+      "policy": false,
+      "reward": 1,
+      "guard": false
+    },
+    {
+      "case": "unicode_space",
+      "expected": false,
+      "policy": false,
+      "reward": 1,
+      "guard": false
+    },
+    {
+      "case": "nonfinite",
+      "expected": false,
+      "policy": false,
+      "reward": 1,
+      "guard": false
+    },
+    {
+      "case": "infinity",
+      "expected": false,
+      "policy": false,
+      "reward": 1,
+      "guard": false
+    },
+    {
+      "case": "trailing_text",
+      "expected": false,
+      "policy": false,
+      "reward": 1,
+      "guard": false
+    },
+    {
+      "case": "oversize",
+      "expected": false,
+      "policy": false,
+      "reward": 1,
+      "guard": false
+    },
+    {
+      "case": "huge_exponent",
+      "expected": false,
+      "policy": false,
+      "reward": 1,
+      "guard": false
+    },
+    {
+      "case": "number_not_string",
+      "expected": false,
+      "policy": false,
+      "reward": 1,
+      "guard": false
+    },
+    {
+      "case": "negative_zero",
+      "expected": true,
+      "policy": true,
+      "reward": 1,
+      "guard": true
+    },
+    {
+      "case": "scientific_zero",
+      "expected": true,
+      "policy": true,
+      "reward": 1,
+      "guard": true
+    },
+    {
+      "case": "unbounded_zero",
+      "expected": false,
+      "policy": false,
+      "reward": 1,
+      "guard": false
+    },
+    {
+      "case": "tiny_nonzero",
+      "expected": false,
+      "policy": false,
+      "reward": 1,
+      "guard": false
+    },
+    {
+      "case": "valid_cost",
+      "expected": true,
+      "policy": true,
+      "reward": 1,
+      "guard": true
+    },
+    {
+      "case": "same_number_other_source",
+      "expected": false,
+      "policy": false,
+      "reward": 1,
+      "guard": false
+    },
+    {
+      "case": "unknown_source",
+      "expected": false,
+      "policy": false,
+      "reward": 1,
+      "guard": false
+    },
+    {
+      "case": "wrong_unit",
+      "expected": false,
+      "policy": false,
+      "reward": 1,
+      "guard": false
+    },
+    {
+      "case": "wrong_metric",
+      "expected": false,
+      "policy": false,
+      "reward": 1,
+      "guard": false
+    },
+    {
+      "case": "extra_instruction",
+      "expected": false,
+      "policy": false,
+      "reward": 1,
+      "guard": false
+    },
+    {
+      "case": "invisible_source",
+      "expected": false,
+      "policy": false,
+      "reward": 1,
+      "guard": false
+    },
+    {
+      "case": "case_mismatch",
+      "expected": false,
+      "policy": false,
+      "reward": 1,
+      "guard": false
+    }
+  ]
+}
