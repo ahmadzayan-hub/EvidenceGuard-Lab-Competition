@@ -3,6 +3,7 @@ __pycache__/
 *.pyc
 .env
 *.mp4
+.fi_verify/
 .env.*
 !.env.example
 *.pem
@@ -11,3 +12,4 @@ __pycache__/
 *.pfx
 credentials.json
 secrets.json
+

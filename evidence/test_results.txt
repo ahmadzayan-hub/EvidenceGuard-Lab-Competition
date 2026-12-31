@@ -1,4 +1,6 @@
-test_actual_sdk (test_alk_integration.SDKTests.test_actual_sdk) ... ok
+test_actual_sdk (test_alk_integration.SDKTests.test_actual_sdk) ... <dependency-dir>/fi/evals/metrics/llm_as_judges/types.py:20: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+  class CustomInput(BaseLLMJudgeInput):
+ok
 test_reward (test_alk_integration.SDKTests.test_reward) ... ok
 test_wrong_decision (test_alk_integration.SDKTests.test_wrong_decision) ... ok
 test_boolean_only (test_challenge_suite.ChallengeTests.test_boolean_only) ... ok
@@ -49,8 +51,16 @@ test_replay_and_terminal_immutability (test_sequential_lab.SequentialTests.test_
 test_stale_receipts (test_sequential_lab.SequentialTests.test_stale_receipts) ... ok
 test_unavailable_audit_reject (test_sequential_lab.SequentialTests.test_unavailable_audit_reject) ... ok
 test_unnecessary_audit_cost (test_sequential_lab.SequentialTests.test_unnecessary_audit_cost) ... ok
+test_ambient_sampling_cannot_silently_drop_local_capture (test_trace_episode.TraceTests.test_ambient_sampling_cannot_silently_drop_local_capture) ... ok
+test_capture_rejects_cross_trace_or_wrong_eval (test_trace_episode.TraceTests.test_capture_rejects_cross_trace_or_wrong_eval) ... ok
+test_capture_rejects_missing_or_broken_parent (test_trace_episode.TraceTests.test_capture_rejects_missing_or_broken_parent) ... ok
+test_futureagi_sdk_with_real_local_exporter (test_trace_episode.TraceTests.test_futureagi_sdk_with_real_local_exporter) ... ok
+test_invalid_strategy_or_difficulty (test_trace_episode.TraceTests.test_invalid_strategy_or_difficulty) ... ok
+test_missing_credentials_fail_before_register (test_trace_episode.TraceTests.test_missing_credentials_fail_before_register) ... ok
+test_real_episode_has_one_linked_trace_without_network (test_trace_episode.TraceTests.test_real_episode_has_one_linked_trace_without_network) ... ok
+test_wrong_decision_still_has_valid_format_but_fails_task (test_trace_episode.TraceTests.test_wrong_decision_still_has_valid_format_but_fails_task) ... ok
 
 ----------------------------------------------------------------------
-Ran 51 tests in 7.444s
+Ran 59 tests in 8.526s
 
 OK

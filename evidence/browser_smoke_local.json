@@ -1,0 +1,5 @@
+{
+  "status": "NOT RUN",
+  "reason": "Chromium is absent and its download endpoint is unavailable in this execution environment. Published UI is verified separately in the connected cloud browser.",
+  "automated_script": "browser_smoke.py"
+}
