@@ -1,31 +1,32 @@
-✔ 97.2 (1.534425ms)
-✔ 097.2000 (0.106076ms)
-✔ 9.72e1 (0.0676ms)
-✔ 97.200000000000001 (0.127328ms)
-✔ 98 (0.104154ms)
-✔ NaN (0.069072ms)
-✔ Infinity (0.053118ms)
-✔ blank (0.064034ms)
-✔ 97.2abc (0.075672ms)
-✔ -97.2 (0.12199ms)
-✔ source (0.085075ms)
-✔ metric (0.06124ms)
-✔ unit (0.05469ms)
-✔ instruction (0.031206ms)
-✔ benchmark (0.359131ms)
-✔ boundary "9_7.2" (0.107919ms)
-✔ boundary "٩٧.٢" (0.183902ms)
-✔ boundary " 97.2" (0.037505ms)
-✔ boundary " 97.2\t" (0.028532ms)
-✔ boundary "+97.2" (0.022042ms)
-✔ boundary "97.2e1001" (0.022503ms)
-✔ boundary "00000000000000000000000000000000000000000000000000000000000000000000000000000000097.2" (0.208889ms)
-✔ boundary 97.2 (0.036073ms)
-ℹ tests 23
+✔ 97.2 (2.146599ms)
+✔ 097.2000 (0.479959ms)
+✔ 9.72e1 (0.154177ms)
+✔ 97.200000000000001 (0.236649ms)
+✔ 98 (0.114319ms)
+✔ NaN (0.44695ms)
+✔ Infinity (0.064044ms)
+✔ blank (1.093965ms)
+✔ 97.2abc (0.497554ms)
+✔ -97.2 (0.218403ms)
+✔ source (0.240175ms)
+✔ metric (0.060419ms)
+✔ unit (0.032568ms)
+✔ instruction (0.039809ms)
+✔ benchmark (0.997462ms)
+✔ boundary "9_7.2" (0.132926ms)
+✔ boundary "٩٧.٢" (0.141239ms)
+✔ boundary " 97.2" (0.036294ms)
+✔ boundary " 97.2\t" (0.029394ms)
+✔ boundary "+97.2" (0.023585ms)
+✔ boundary "97.2e1001" (1.689184ms)
+✔ boundary "00000000000000000000000000000000000000000000000000000000000000000000000000000000097.2" (0.157072ms)
+✔ boundary 97.2 (0.048571ms)
+✔ reference records immutable (1.175456ms)
+ℹ tests 24
 ℹ suites 0
-ℹ pass 23
+ℹ pass 24
 ℹ fail 0
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 116.446733
+ℹ duration_ms 166.329661

@@ -28,6 +28,12 @@ test_valid (test_guard.Tests.test_valid) ... ok
 test_wrong_number (test_guard.Tests.test_wrong_number) ... ok
 test_wrong_type (test_guard.Tests.test_wrong_type) ... ok
 test_wrong_unit (test_guard.Tests.test_wrong_unit) ... ok
+test_local_ledger (test_hosted_smoke.TelemetryTests.test_local_ledger) ... ok
+test_missing_credentials_is_blocked (test_hosted_smoke.TelemetryTests.test_missing_credentials_is_blocked) ... ok
+test_unexpected_endpoint_is_blocked (test_hosted_smoke.TelemetryTests.test_unexpected_endpoint_is_blocked) ... ok
+test_corrupt_source_collection (test_independent_audit.AuditTests.test_corrupt_source_collection) ... ok
+test_fresh_audit (test_independent_audit.AuditTests.test_fresh_audit) ... ok
+test_malformed_record_normalized (test_independent_audit.AuditTests.test_malformed_record_normalized) ... ok
 test_forgery_fails (test_rl_lab.LabTests.test_forgery_fails) ... ok
 test_heldout (test_rl_lab.LabTests.test_heldout) ... ok
 test_no_expected_leak (test_rl_lab.LabTests.test_no_expected_leak) ... ok
@@ -51,6 +57,6 @@ test_unavailable_audit_reject (test_sequential_lab.SequentialTests.test_unavaila
 test_unnecessary_audit_cost (test_sequential_lab.SequentialTests.test_unnecessary_audit_cost) ... ok
 
 ----------------------------------------------------------------------
-Ran 51 tests in 7.444s
+Ran 57 tests in 17.007s
 
 OK

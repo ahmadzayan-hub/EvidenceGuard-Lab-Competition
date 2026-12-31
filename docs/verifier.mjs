@@ -1,4 +1,4 @@
-export const DATA = Object.freeze({S1:{metric:"availability",value:"97.2",unit:"%"},S2:{metric:"downtime",value:"12",unit:"h"},S3:{metric:"cost",value:"2500",unit:"AED"}});
+export const DATA = Object.freeze({S1:Object.freeze({metric:"availability",value:"97.2",unit:"%"}),S2:Object.freeze({metric:"downtime",value:"12",unit:"h"}),S3:Object.freeze({metric:"cost",value:"2500",unit:"AED"})});
 function canonical(s) {
   if(typeof s !== "string" || s.length > 80) return null;
   const m=s.replace(/^[ \t\r\n]+|[ \t\r\n]+$/g,"").match(/^([+-]?)(\d*)(?:\.(\d*))?(?:[eE]([+-]?\d+))?$/);
