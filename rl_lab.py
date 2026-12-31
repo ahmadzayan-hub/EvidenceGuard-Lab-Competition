@@ -1,7 +1,8 @@
 """EvidenceGuard Lab v2. Synthetic, isolated ALK RL environment and tabular policy."""
 from __future__ import annotations
-import json, random, secrets, hashlib
-from decimal import Decimal, InvalidOperation
+import json, random, secrets, re
+from decimal import Decimal
+from guard import parse_number
 from collections import defaultdict, Counter
 from fi.alk.evals import evaluate
 from fi.alk.harness.environment import EnvironmentAdapter, EnvironmentSnapshot, ToolExecutionResult
@@ -38,7 +39,7 @@ class Lab(EnvironmentAdapter):
         return self.observe()
     def observe(self,**kwargs):
         def tool(n,desc,props): return {"type":"function","function":{"name":n,"description":desc,"parameters":{"type":"object","properties":props,"required":list(props),"additionalProperties":False}}}
-        return EnvironmentSnapshot(state={"claim":dict(self.claim),"difficulty":self.level,"remaining_actions":max(0,3-self.steps),"done":self.done},
+        return EnvironmentSnapshot(state={"claim":dict(self.claim),"difficulty":self.level,"remaining_actions":max(0,2-self.steps),"done":self.done},
           tools=[tool("lookup","Look up evidence by source ID",{"source":{"type":"string"}}),
                  tool("submit","Submit decision and lookup receipt",{"accepted":{"type":"boolean"},"receipt":{"type":"string"}})])
     def _result(self,name,payload,success):
@@ -52,12 +53,11 @@ class Lab(EnvironmentAdapter):
         if n=="lookup" and isinstance(a,dict) and set(a)=={"source"} and isinstance(a["source"],str):
             source=a["source"]
             # Only the claim's source may supply a valid receipt; no arbitrary writes or external action.
-            if source==self.claim["source"]:
+            if source==self.claim["source"] and self.steps==1:
                 self.token=secrets.token_hex(16)
                 row=self.records.get(source)
-                if self.steps>=3: self.done=True; self.score=-1
                 return self._result(n,{"source":source,"record":dict(row) if row else None,"receipt":self.token},True)
-        if n=="submit" and isinstance(a,dict) and set(a)=={"accepted","receipt"} and type(a["accepted"]) is bool and isinstance(a["receipt"],str) and self.token and secrets.compare_digest(a["receipt"],self.token):
+        if n=="submit" and isinstance(a,dict) and set(a)=={"accepted","receipt"} and type(a["accepted"]) is bool and isinstance(a["receipt"],str) and re.fullmatch(r"[0-9a-f]{32}",a["receipt"]) and self.steps==2 and self.token and secrets.compare_digest(a["receipt"],self.token):
             self.done=True
             sdk=evaluate("is_json",output=json.dumps({"accepted":a["accepted"],"receipt":a["receipt"]}))
             self.score=1 if sdk.passed and a["accepted"]==self._expected else -1
@@ -72,10 +72,10 @@ class Lab(EnvironmentAdapter):
 def features(claim,row):
     if row is None:return (0,0,0,0,0)
     try:
-        a,b=Decimal(claim["value"]),Decimal(row["value"])
-        same=a.is_finite() and b.is_finite() and a==b
-    except (InvalidOperation,KeyError,TypeError,ValueError):same=False
-    return (1,int(set(claim)=={"source","metric","unit","value"}),int(claim.get("metric")==row["metric"]),int(claim.get("unit")==row["unit"]),int(same))
+        a,b=parse_number(claim["value"]),parse_number(row["value"])
+        same=a is not None and b is not None and a==b
+    except (KeyError,TypeError,ValueError):same=False
+    return (1,int(set(claim)=={"source","metric","unit","value"} and all(isinstance(v,str) for v in claim.values())),int(claim.get("metric")==row["metric"]),int(claim.get("unit")==row["unit"]),int(same))
 
 class Policy:
     def __init__(self): self.q=defaultdict(lambda:[0.0,0.0])

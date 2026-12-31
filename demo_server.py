@@ -5,6 +5,14 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from guard import DATA, benchmark, verify
 
+def unique_object(pairs):
+    result = {}
+    for key, value in pairs:
+        if key in result:
+            raise ValueError("duplicate JSON key")
+        result[key] = value
+    return result
+
 class Handler(BaseHTTPRequestHandler):
     def log_message(self, *args):
         pass
@@ -51,7 +59,7 @@ class Handler(BaseHTTPRequestHandler):
         if not 0 < size <= 4096:
             return self.send_payload(413, {"error":"invalid_length"})
         try:
-            claim = json.loads(self.rfile.read(size))
+            claim = json.loads(self.rfile.read(size), object_pairs_hook=unique_object)
         except (ValueError, UnicodeError, RecursionError):
             return self.send_payload(400, {"error":"invalid_json"})
         self.send_payload(200, verify(claim))

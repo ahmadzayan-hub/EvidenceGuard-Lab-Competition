@@ -1,6 +1,18 @@
 """Evidence-grounded claim verification, deterministic environment."""
 import json, re, random
 from decimal import Decimal, InvalidOperation
+# Exact, bounded ASCII decimal grammar shared with the browser verifier.
+NUMBER = re.compile(r"[+-]?(?:[0-9]+(?:\.[0-9]*)?|\.[0-9]+)(?:[eE]([+-]?[0-9]+))?")
+def parse_number(value):
+    if not isinstance(value,str) or len(value)>80: return None
+    value=value.strip(" \t\r\n")
+    match=NUMBER.fullmatch(value)
+    if not match or abs(int(match.group(1) or "0"))>1000: return None
+    try:
+        number=Decimal(value)
+    except (InvalidOperation, ValueError): return None
+    return number if number.is_finite() else None
+
 DATA = {"S1":{"metric":"availability","value":"97.2","unit":"%"},"S2":{"metric":"downtime","value":"12","unit":"h"},"S3":{"metric":"cost","value":"2500","unit":"AED"}}
 def verify(claim, sources=DATA):
     if not isinstance(claim,dict): return {"accepted":False,"reason":"invalid_schema"}
@@ -10,8 +22,8 @@ def verify(claim, sources=DATA):
     if not row: return {"accepted":False,"reason":"unknown_source"}
     if claim["metric"]!=row["metric"] or claim["unit"]!=row["unit"]: return {"accepted":False,"reason":"metric_or_unit_mismatch"}
     try:
-        val=Decimal(claim["value"]); expected=Decimal(row["value"])
-        ok=val.is_finite() and val==expected
+        val=parse_number(claim["value"]); expected=parse_number(row["value"])
+        ok=val is not None and expected is not None and val==expected
     except (InvalidOperation,ValueError): ok=False
     return {"accepted":bool(ok),"reason":"supported" if ok else "value_mismatch"}
 def reward(claim, expected, sources=DATA):

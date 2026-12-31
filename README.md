@@ -1,14 +1,15 @@
-# EvidenceGuard Lab v2
+# EvidenceGuard Lab v2.1
 A standalone, synthetic evidence-verification environment for the Future AGI Hacks **Best RL environment** track (research & knowledge work). 
 
 ## Problem and approach
-AI agents can accept plausible but unsupported numeric claims. The task is to look up a synthetic source and decide whether its claim matches evidence. Three difficulty settings cover missing or incorrect sources, metric/unit/value mismatches, nonfinite values and injected instructions. An opaque per-episode receipt requires a successful relevant lookup. The environment returns an ALK-evaluated reward; no-op and invalid calls fail. The receipt is an in-process simulation control, not a production security boundary.
+AI agents can accept plausible but unsupported numeric claims. The task is to look up a synthetic source and decide whether its claim matches evidence. Three difficulty settings cover missing or incorrect sources, metric/unit/value mismatches, nonfinite values and injected instructions. An opaque per-episode receipt requires exactly one successful relevant lookup followed by one submission. Invalid, malformed, replayed or repeated actions terminate the episode. The environment returns an ALK-evaluated reward; no-op and invalid calls fail. The receipt is an in-process simulation control, not a production security boundary.
 
 ## Run
 Python 3.12 recommended. In a fresh environment:
 ```sh
 pip install -r requirements.txt
 python rl_lab.py
+python challenge_suite.py
 python demo_run.py
 python -m unittest discover -v
 ```
@@ -16,12 +17,14 @@ No platform keys, paid services or network calls are required once dependencies 
 - 900 training trials; 180 disjoint seeded holdout trials (60 each difficulty).
 - Good policy 180/180; no-op 0/180; forged receipt 0/180.
 - Always accept 95/180; always reject 85/180.
-- 32 unittest cases passed including SDK integration and HTTP boundary tests (31 Dec 2026, Dubai).
+- 38 unittest cases passed including SDK integration and HTTP boundary tests; 23 browser logic tests passed (31 Dec 2026, Dubai).
+- 28 hand-labelled challenge cases outside the training generator: 28/28 reference policy and deterministic guard; TP=8, TN=20, FP=0, FN=0. See evidence/challenge_results.json. This is a small synthetic challenge matrix authored for this release, not a blind external evaluation.
+- Strict decimal grammar: ASCII digits, optional sign/decimal/exponent, max 80 characters and absolute exponent <= 1000; ordinary ASCII whitespace allowed. Duplicate JSON keys are rejected by the local HTTP endpoint.
 - See evidence/rl_benchmark.json and evidence/test_results.txt.
 - Hosted Future AGI account access requested; hosted dashboard/tracing not validated. No claim of cloud integration.
 
 ## Reproducibility and limitations
-Run the benchmark independently; the receipts are random, scores seeded. The training/test scenario generator uses related synthetic distributions. There is no external document understanding, model inference or real-world deployment benchmark. An independent human test suite and live model integration remain proposed extensions. No employer material, private contact details, production keys or user data.
+Run the benchmark independently; the receipts are random, scores seeded. The training/test scenario generator uses related synthetic distributions. There is no external document understanding, model inference or real-world deployment benchmark. A separately authored hand-labelled matrix complements the generated holdout, but an externally authored blind test and live model integration remain proposed extensions. No employer material, private contact details, production keys or user data.
 
 ## Interactive local demo
 Run `python demo_server.py` and open http://127.0.0.1:8765.

@@ -1,12 +1,12 @@
 export const DATA = Object.freeze({S1:{metric:"availability",value:"97.2",unit:"%"},S2:{metric:"downtime",value:"12",unit:"h"},S3:{metric:"cost",value:"2500",unit:"AED"}});
 function canonical(s) {
   if(typeof s !== "string" || s.length > 80) return null;
-  const m=s.trim().match(/^([+-]?)(\d*)(?:\.(\d*))?(?:[eE]([+-]?\d+))?$/);
+  const m=s.replace(/^[ \t\r\n]+|[ \t\r\n]+$/g,"").match(/^([+-]?)(\d*)(?:\.(\d*))?(?:[eE]([+-]?\d+))?$/);
   if(!m || !(m[2] || m[3])) return null;
   let digits=(m[2]+(m[3]||"")).replace(/^0+/,"");
-  if(!digits) return "0";
   const exp=Number(m[4]||0);
   if(!Number.isSafeInteger(exp)||Math.abs(exp)>1000) return null;
+  if(!digits) return "0";
   let scale=exp-(m[3]||"").length;
   while(digits.endsWith("0")) {digits=digits.slice(0,-1);scale++}
   return (m[1]==="-"?"-":"")+digits+"e"+scale;
@@ -16,7 +16,8 @@ export function verify(c) {
   if(!Object.hasOwn(DATA,c.source))return {accepted:false,reason:"unknown_source"};
   const row=DATA[c.source];
   if(row.metric!==c.metric||row.unit!==c.unit)return {accepted:false,reason:"metric_or_unit_mismatch"};
-  const accepted=canonical(c.value)===canonical(row.value);
+  const value=canonical(c.value), expected=canonical(row.value);
+  const accepted=value!==null && expected!==null && value===expected;
   return {accepted,reason:accepted?"supported":"value_mismatch"};
 }
 export function benchmark() {
