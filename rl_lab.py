@@ -2,7 +2,7 @@
 from __future__ import annotations
 import json, random, secrets, re
 from decimal import Decimal
-from guard import parse_number
+from guard import parse_number, valid_evidence
 from collections import defaultdict, Counter
 from fi.alk.evals import evaluate
 from fi.alk.harness.environment import EnvironmentAdapter, EnvironmentSnapshot, ToolExecutionResult
@@ -56,7 +56,7 @@ class Lab(EnvironmentAdapter):
             if source==self.claim["source"] and self.steps==1:
                 self.token=secrets.token_hex(16)
                 row=self.records.get(source)
-                return self._result(n,{"source":source,"record":dict(row) if row else None,"receipt":self.token},True)
+                return self._result(n,{"source":source,"record":dict(row) if valid_evidence(row) else None,"receipt":self.token},True)
         if n=="submit" and isinstance(a,dict) and set(a)=={"accepted","receipt"} and type(a["accepted"]) is bool and isinstance(a["receipt"],str) and re.fullmatch(r"[0-9a-f]{32}",a["receipt"]) and self.steps==2 and self.token and secrets.compare_digest(a["receipt"],self.token):
             self.done=True
             sdk=evaluate("is_json",output=json.dumps({"accepted":a["accepted"],"receipt":a["receipt"]}))
@@ -70,7 +70,7 @@ class Lab(EnvironmentAdapter):
         return self.score
 
 def features(claim,row):
-    if row is None:return (0,0,0,0,0)
+    if not valid_evidence(row):return (0,0,0,0,0)
     try:
         a,b=parse_number(claim["value"]),parse_number(row["value"])
         same=a is not None and b is not None and a==b

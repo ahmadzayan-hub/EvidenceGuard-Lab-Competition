@@ -73,3 +73,8 @@ class TraceTests(unittest.TestCase):
                 self.assertEqual(len(exporter.get_finished_spans()), 4)
             finally:
                 provider.shutdown()
+
+    def test_hosted_endpoint_override_fails_before_register(self):
+        with patch.dict(os.environ,{"FI_API_KEY":"synthetic-test","FI_SECRET_KEY":"synthetic-test","FI_TRACES_URL":"https://example.invalid"},clear=True):
+            with self.assertRaisesRegex(ValueError,"unexpected endpoint"):
+                hosted_provider()

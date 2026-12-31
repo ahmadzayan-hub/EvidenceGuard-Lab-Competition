@@ -22,8 +22,12 @@ from rl_lab import Lab, Policy, LEVELS, features
 
 def hosted_provider():
     """Configure export only after an explicit CLI choice and credential preflight."""
-    if not all(os.environ.get(k, '').strip() for k in ('FI_API_KEY', 'FI_SECRET_KEY')):
+    from hosted_smoke import hosted_config_error
+    error=hosted_config_error()
+    if error=='blocked_missing_credentials':
         raise ValueError('Hosted export requires FI_API_KEY and FI_SECRET_KEY in the environment')
+    if error:
+        raise ValueError('Hosted export rejects unexpected endpoint overrides')
     from fi_instrumentation import register
     from fi_instrumentation.fi_types import ProjectType
     return register(project_name='evidenceguard-synthetic', project_type=ProjectType.OBSERVE,

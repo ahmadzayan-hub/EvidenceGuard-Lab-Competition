@@ -13,7 +13,7 @@ import re
 import secrets
 from fi.alk.evals import evaluate
 from fi.alk.harness.environment import EnvironmentAdapter, EnvironmentSnapshot, ToolExecutionResult
-from guard import parse_number
+from guard import parse_number, valid_evidence
 
 ROLES = ("primary", "independent", "audit")
 ACTIONS = (*ROLES, "accept", "reject")
@@ -53,7 +53,7 @@ def scenario(seed, case_index):
     return name, claim, records, expected, minimum
 
 def vote(claim, record):
-    if record is None:
+    if not valid_evidence(record) or not valid_evidence(claim):
         return "U"
     a,b = parse_number(claim["value"]),parse_number(record["value"])
     return "S" if a is not None and b is not None and a == b and claim["metric"] == record["metric"] and claim["unit"] == record["unit"] else "C"
@@ -105,7 +105,9 @@ class SequentialLab(EnvironmentAdapter):
                 receipt=secrets.token_hex(16)
                 self.receipts[role]=receipt
                 self.score-=1
-                return self._result(name,{"role":role,"record":deepcopy(self._records[role]),"receipt":receipt,"step_reward":-1},True)
+                record=self._records[role]
+                # Malformed evidence is unavailable, not contradictory or trusted.
+                return self._result(name,{"role":role,"record":deepcopy(record) if valid_evidence(record) else None,"receipt":receipt,"step_reward":-1},True)
         if name == "submit" and isinstance(args,dict) and set(args)=={"accepted","receipts"} and type(args["accepted"]) is bool and isinstance(args["receipts"],dict):
             tokens = args["receipts"]
             valid = set(tokens)==set(self.receipts) and all(
