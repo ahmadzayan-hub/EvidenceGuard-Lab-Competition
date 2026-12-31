@@ -1,0 +1,507 @@
+{
+  "synthetic": true,
+  "sdk": "Agent Learning Kit 0.3.8 local",
+  "training_episodes": 7200,
+  "holdout_episodes": 240,
+  "train_seed_range": [
+    0,
+    7199
+  ],
+  "holdout_seed_range": [
+    100000,
+    100239
+  ],
+  "scenario_templates": 12,
+  "training_mix": "50% consensus / 50% conflict; holdout uniform across 12 templates",
+  "reference_policy": "tabular Q-learning; no LLM",
+  "counts": {
+    "correct": 240,
+    "reward": 1720,
+    "lookups": 680,
+    "optimal_lookups": 680,
+    "optimal_reward": 240,
+    "tp": 120,
+    "tn": 120
+  },
+  "baselines": {
+    "exhaustive": {
+      "correct": 240,
+      "reward": 1680,
+      "lookups": 720
+    },
+    "always_accept": {
+      "correct": 120,
+      "reward": -720,
+      "lookups": 720
+    },
+    "always_reject": {
+      "correct": 120,
+      "reward": -720,
+      "lookups": 720
+    },
+    "single_source": {
+      "correct": 0,
+      "reward": -2640,
+      "lookups": 240
+    },
+    "noop": {
+      "correct": 0,
+      "reward": -2400,
+      "lookups": 0
+    },
+    "forged": {
+      "correct": 0,
+      "reward": -2400,
+      "lookups": 0
+    }
+  },
+  "case_results": {
+    "consensus_support": {
+      "n": 20,
+      "correct": 20,
+      "lookups": 40
+    },
+    "consensus_reject": {
+      "n": 20,
+      "correct": 20,
+      "lookups": 40
+    },
+    "primary_support_audit_support": {
+      "n": 20,
+      "correct": 20,
+      "lookups": 60
+    },
+    "primary_support_audit_reject": {
+      "n": 20,
+      "correct": 20,
+      "lookups": 60
+    },
+    "cross_support_audit_support": {
+      "n": 20,
+      "correct": 20,
+      "lookups": 60
+    },
+    "cross_support_audit_reject": {
+      "n": 20,
+      "correct": 20,
+      "lookups": 60
+    },
+    "primary_missing_audit_support": {
+      "n": 20,
+      "correct": 20,
+      "lookups": 60
+    },
+    "primary_missing_audit_reject": {
+      "n": 20,
+      "correct": 20,
+      "lookups": 60
+    },
+    "cross_missing_audit_support": {
+      "n": 20,
+      "correct": 20,
+      "lookups": 60
+    },
+    "cross_missing_audit_unavailable": {
+      "n": 20,
+      "correct": 20,
+      "lookups": 60
+    },
+    "both_missing_audit_support": {
+      "n": 20,
+      "correct": 20,
+      "lookups": 60
+    },
+    "conflict_audit_missing": {
+      "n": 20,
+      "correct": 20,
+      "lookups": 60
+    }
+  },
+  "exhaustive_vote_matrix": {
+    "cases": 27,
+    "correct": 27,
+    "optimal": 27,
+    "unseen_vote_combinations": 15,
+    "unseen_correct": 15,
+    "rows": [
+      {
+        "votes": [
+          "S",
+          "S",
+          "S"
+        ],
+        "expected": true,
+        "decision": true,
+        "correct": true,
+        "lookups": 2,
+        "minimum": 2,
+        "reward": 8,
+        "seen_training_template": false
+      },
+      {
+        "votes": [
+          "S",
+          "S",
+          "C"
+        ],
+        "expected": true,
+        "decision": true,
+        "correct": true,
+        "lookups": 2,
+        "minimum": 2,
+        "reward": 8,
+        "seen_training_template": true
+      },
+      {
+        "votes": [
+          "S",
+          "S",
+          "U"
+        ],
+        "expected": true,
+        "decision": true,
+        "correct": true,
+        "lookups": 2,
+        "minimum": 2,
+        "reward": 8,
+        "seen_training_template": false
+      },
+      {
+        "votes": [
+          "C",
+          "C",
+          "S"
+        ],
+        "expected": false,
+        "decision": false,
+        "correct": true,
+        "lookups": 2,
+        "minimum": 2,
+        "reward": 8,
+        "seen_training_template": true
+      },
+      {
+        "votes": [
+          "C",
+          "C",
+          "C"
+        ],
+        "expected": false,
+        "decision": false,
+        "correct": true,
+        "lookups": 2,
+        "minimum": 2,
+        "reward": 8,
+        "seen_training_template": false
+      },
+      {
+        "votes": [
+          "C",
+          "C",
+          "U"
+        ],
+        "expected": false,
+        "decision": false,
+        "correct": true,
+        "lookups": 2,
+        "minimum": 2,
+        "reward": 8,
+        "seen_training_template": false
+      },
+      {
+        "votes": [
+          "S",
+          "C",
+          "S"
+        ],
+        "expected": true,
+        "decision": true,
+        "correct": true,
+        "lookups": 3,
+        "minimum": 3,
+        "reward": 7,
+        "seen_training_template": true
+      },
+      {
+        "votes": [
+          "S",
+          "C",
+          "C"
+        ],
+        "expected": false,
+        "decision": false,
+        "correct": true,
+        "lookups": 3,
+        "minimum": 3,
+        "reward": 7,
+        "seen_training_template": true
+      },
+      {
+        "votes": [
+          "S",
+          "C",
+          "U"
+        ],
+        "expected": false,
+        "decision": false,
+        "correct": true,
+        "lookups": 3,
+        "minimum": 3,
+        "reward": 7,
+        "seen_training_template": false
+      },
+      {
+        "votes": [
+          "S",
+          "U",
+          "S"
+        ],
+        "expected": true,
+        "decision": true,
+        "correct": true,
+        "lookups": 3,
+        "minimum": 3,
+        "reward": 7,
+        "seen_training_template": true
+      },
+      {
+        "votes": [
+          "S",
+          "U",
+          "C"
+        ],
+        "expected": false,
+        "decision": false,
+        "correct": true,
+        "lookups": 3,
+        "minimum": 3,
+        "reward": 7,
+        "seen_training_template": false
+      },
+      {
+        "votes": [
+          "S",
+          "U",
+          "U"
+        ],
+        "expected": false,
+        "decision": false,
+        "correct": true,
+        "lookups": 3,
+        "minimum": 3,
+        "reward": 7,
+        "seen_training_template": true
+      },
+      {
+        "votes": [
+          "C",
+          "S",
+          "S"
+        ],
+        "expected": true,
+        "decision": true,
+        "correct": true,
+        "lookups": 3,
+        "minimum": 3,
+        "reward": 7,
+        "seen_training_template": true
+      },
+      {
+        "votes": [
+          "C",
+          "S",
+          "C"
+        ],
+        "expected": false,
+        "decision": false,
+        "correct": true,
+        "lookups": 3,
+        "minimum": 3,
+        "reward": 7,
+        "seen_training_template": true
+      },
+      {
+        "votes": [
+          "C",
+          "S",
+          "U"
+        ],
+        "expected": false,
+        "decision": false,
+        "correct": true,
+        "lookups": 3,
+        "minimum": 3,
+        "reward": 7,
+        "seen_training_template": true
+      },
+      {
+        "votes": [
+          "C",
+          "U",
+          "S"
+        ],
+        "expected": true,
+        "decision": true,
+        "correct": true,
+        "lookups": 3,
+        "minimum": 3,
+        "reward": 7,
+        "seen_training_template": false
+      },
+      {
+        "votes": [
+          "C",
+          "U",
+          "C"
+        ],
+        "expected": false,
+        "decision": false,
+        "correct": true,
+        "lookups": 3,
+        "minimum": 3,
+        "reward": 7,
+        "seen_training_template": false
+      },
+      {
+        "votes": [
+          "C",
+          "U",
+          "U"
+        ],
+        "expected": false,
+        "decision": false,
+        "correct": true,
+        "lookups": 3,
+        "minimum": 3,
+        "reward": 7,
+        "seen_training_template": false
+      },
+      {
+        "votes": [
+          "U",
+          "S",
+          "S"
+        ],
+        "expected": true,
+        "decision": true,
+        "correct": true,
+        "lookups": 3,
+        "minimum": 3,
+        "reward": 7,
+        "seen_training_template": true
+      },
+      {
+        "votes": [
+          "U",
+          "S",
+          "C"
+        ],
+        "expected": false,
+        "decision": false,
+        "correct": true,
+        "lookups": 3,
+        "minimum": 3,
+        "reward": 7,
+        "seen_training_template": true
+      },
+      {
+        "votes": [
+          "U",
+          "S",
+          "U"
+        ],
+        "expected": false,
+        "decision": false,
+        "correct": true,
+        "lookups": 3,
+        "minimum": 3,
+        "reward": 7,
+        "seen_training_template": false
+      },
+      {
+        "votes": [
+          "U",
+          "C",
+          "S"
+        ],
+        "expected": true,
+        "decision": true,
+        "correct": true,
+        "lookups": 3,
+        "minimum": 3,
+        "reward": 7,
+        "seen_training_template": false
+      },
+      {
+        "votes": [
+          "U",
+          "C",
+          "C"
+        ],
+        "expected": false,
+        "decision": false,
+        "correct": true,
+        "lookups": 3,
+        "minimum": 3,
+        "reward": 7,
+        "seen_training_template": false
+      },
+      {
+        "votes": [
+          "U",
+          "C",
+          "U"
+        ],
+        "expected": false,
+        "decision": false,
+        "correct": true,
+        "lookups": 3,
+        "minimum": 3,
+        "reward": 7,
+        "seen_training_template": false
+      },
+      {
+        "votes": [
+          "U",
+          "U",
+          "S"
+        ],
+        "expected": true,
+        "decision": true,
+        "correct": true,
+        "lookups": 3,
+        "minimum": 3,
+        "reward": 7,
+        "seen_training_template": true
+      },
+      {
+        "votes": [
+          "U",
+          "U",
+          "C"
+        ],
+        "expected": false,
+        "decision": false,
+        "correct": true,
+        "lookups": 3,
+        "minimum": 3,
+        "reward": 7,
+        "seen_training_template": false
+      },
+      {
+        "votes": [
+          "U",
+          "U",
+          "U"
+        ],
+        "expected": false,
+        "decision": false,
+        "correct": true,
+        "lookups": 3,
+        "minimum": 3,
+        "reward": 7,
+        "seen_training_template": false
+      }
+    ]
+  }
+}
