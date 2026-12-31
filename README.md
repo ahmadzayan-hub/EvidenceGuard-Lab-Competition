@@ -1,4 +1,4 @@
-# EvidenceGuard Lab v2.1
+# EvidenceGuard Lab v2.2
 A standalone, synthetic evidence-verification environment for the Future AGI Hacks **Best RL environment** track (research & knowledge work). 
 
 ## Problem and approach
@@ -10,6 +10,7 @@ Python 3.12 recommended. In a fresh environment:
 pip install -r requirements.txt
 python rl_lab.py
 python challenge_suite.py
+python sequential_lab.py
 python demo_run.py
 python -m unittest discover -v
 ```
@@ -17,11 +18,25 @@ No platform keys, paid services or network calls are required once dependencies 
 - 900 training trials; 180 disjoint seeded holdout trials (60 each difficulty).
 - Good policy 180/180; no-op 0/180; forged receipt 0/180.
 - Always accept 95/180; always reject 85/180.
-- 38 unittest cases passed including SDK integration and HTTP boundary tests; 23 browser logic tests passed (31 Dec 2026, Dubai).
+- 51 unittest cases passed including SDK integration, sequential environment and HTTP boundary tests; 23 browser logic tests passed (31 Dec 2026, Dubai).
 - 28 hand-labelled challenge cases outside the training generator: 28/28 reference policy and deterministic guard; TP=8, TN=20, FP=0, FN=0. See evidence/challenge_results.json. This is a small synthetic challenge matrix authored for this release, not a blind external evaluation.
 - Strict decimal grammar: ASCII digits, optional sign/decimal/exponent, max 80 characters and absolute exponent <= 1000; ordinary ASCII whitespace allowed. Duplicate JSON keys are rejected by the local HTTP endpoint.
 - See evidence/rl_benchmark.json and evidence/test_results.txt.
 - Hosted Future AGI account access requested; hosted dashboard/tracing not validated. No claim of cloud integration.
+
+## New in v2.2: sequential evidence reconciliation
+The second ALK EnvironmentAdapter implements a multi-step evidence task: inspect primary and independent sources, then inspect an audit source when their votes conflict or either is unavailable. Votes are supports, contradicts, unavailable. Consensus does not require an audit. A missing definitive audit means reject in this synthetic policy. The label is provided by the scenario template, never the policy. A successful correct submission earns +10 less one point per lookup; incorrect or invalid submissions cost 10 points plus lookup costs. Receipts are role- and episode-bound. No-op, repeated, forged, or incomplete evidence submissions fail closed.
+
+A tabular Q-learning agent learns which source to inspect and when to submit from observable state and tool rewards; no LLM and no hosted service. Training: 7200 episodes, balanced consensus/conflict. Holdout: 240 episodes across 12 templates, distinct numeric seeds.
+- Correct: 240/240 (120 TP, 120 TN, zero FP/FN/invalid).
+- Lookups: 680 vs 720 for exhaustive lookup at the same accuracy, a 5.56% reduction; 240/240 episodes obtained the maximum attainable reward under these rules.
+- Total reward: 1720 vs 1680 exhaustive.
+- Single-source, forged-receipt and no-op baselines achieved zero correct submissions.
+- Exhaustive diagnostic matrix: 27/27 correct; 15/15 vote combinations not represented by a training template also correct.
+
+The matrix exposed failures during development. The observation abstraction and training weights were revised in response, so this matrix and the reused generated holdout are regression diagnostics, not independent blind evaluations. Only source presence and observed votes are available to the agent; the abstraction explicitly encodes which observations are equivalent under the task rules. ALK's local JSON evaluator checks submitted JSON syntax, while the environment evaluates evidence correctness and reward. The results demonstrate the defined synthetic rules, not document authenticity, external trust, or clinical/financial advice.
+
+Run `python sequential_lab.py`; see [results](evidence/sequential_results.json), including all 27 diagnostic rows and six baseline strategies.
 
 ## Reproducibility and limitations
 Run the benchmark independently; the receipts are random, scores seeded. The training/test scenario generator uses related synthetic distributions. There is no external document understanding, model inference or real-world deployment benchmark. A separately authored hand-labelled matrix complements the generated holdout, but an externally authored blind test and live model integration remain proposed extensions. No employer material, private contact details, production keys or user data.
