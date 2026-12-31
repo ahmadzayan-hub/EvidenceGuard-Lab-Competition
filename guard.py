@@ -13,13 +13,21 @@ def parse_number(value):
     except (InvalidOperation, ValueError): return None
     return number if number.is_finite() else None
 
+def valid_evidence(row):
+    """Only complete evidence records with a finite bounded numeric value are usable."""
+    return (isinstance(row,dict) and set(row)=={"metric","value","unit"}
+            and all(isinstance(v,str) and len(v)<=80 and bool(v.strip()) for v in row.values())
+            and parse_number(row["value"]) is not None)
+
 DATA = {"S1":{"metric":"availability","value":"97.2","unit":"%"},"S2":{"metric":"downtime","value":"12","unit":"h"},"S3":{"metric":"cost","value":"2500","unit":"AED"}}
 def verify(claim, sources=DATA):
     if not isinstance(claim,dict): return {"accepted":False,"reason":"invalid_schema"}
     if set(claim)!={"source","metric","value","unit"}: return {"accepted":False,"reason":"invalid_schema"}
     if any(not isinstance(claim[k],str) for k in claim): return {"accepted":False,"reason":"invalid_schema"}
+    if not isinstance(sources,dict): return {"accepted":False,"reason":"invalid_sources"}
     row=sources.get(claim["source"])
-    if not row: return {"accepted":False,"reason":"unknown_source"}
+    if row is None: return {"accepted":False,"reason":"unknown_source"}
+    if not valid_evidence(row): return {"accepted":False,"reason":"invalid_evidence"}
     if claim["metric"]!=row["metric"] or claim["unit"]!=row["unit"]: return {"accepted":False,"reason":"metric_or_unit_mismatch"}
     try:
         val=parse_number(claim["value"]); expected=parse_number(row["value"])
